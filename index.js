@@ -1,14 +1,22 @@
 //import all packages
 //loads.env file contents in to process.env by default
 require('dotenv').config()
-const expres=require('express')
+const express=require('express')
 const cors=require('cors')
+const routes=require('./routes/allRoutes')
+
 
 //create server using express package
-const server=expres()
+const server=express()
 
 //enable cors in server
 server.use(cors())
+
+//parse json to js content
+server.use(express.json())
+
+//use routes in server
+server.use(routes)
 
 //setup a port number to run server in the internet
 const PORT=process.env.PORT
@@ -23,6 +31,3 @@ server.get('/',(req,res)=>{
     res.status(200).send(`<h1>Server started and waiting for the client request</h1>`)
 })
 
-server.post('/',(req,res)=>{
-    res.status(201).send("POST REQUEST")
-})
