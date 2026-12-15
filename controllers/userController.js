@@ -48,5 +48,23 @@ const jwt = require('jsonwebtoken');
     
    
 }
+//google login
+exports.googleLoginController=async(req,res)=>{
+  console.log("Inside google login");
+  const {email,password,username,picture}=req.body
+  const existingUser=await users.findOne({email})
+  if(existingUser){
+    //if present
+    const token=jwt.sign({userMail:existingUser.email,role:existingUser.role},process.env.JWTSECRET)
+    res.status(200).json({user:existingUser,token})
+  }else{
+    let encryptedPassword=await bcrypt.hash(password,10)
+    const newUser=await users.create({
+      username,email,password:encryptedPassword,picture
+    })
+   const token=jwt.sign({userMail:newUser.email,role:newUser.role},process.env.JWTSECRET)
+   res.status(200).json({user:newUser,token})
+  }
+}
 //useredit
 //admin edit

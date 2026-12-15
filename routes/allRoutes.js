@@ -6,7 +6,11 @@ const router= new express.Router()
 //register
 router.post('/register',userController.registerController)
 
-//register
+//login
 router.post('/login',userController.loginController)
+
+//google login
+router.post('/google-login',userController.googleLoginController)
+
 
 module.exports= router
