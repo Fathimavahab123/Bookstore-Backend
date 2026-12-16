@@ -55,6 +55,8 @@ exports.googleLoginController=async(req,res)=>{
   const existingUser=await users.findOne({email})
   if(existingUser){
     //if present
+    existingUser.picture = picture
+    await existingUser.save()
     const token=jwt.sign({userMail:existingUser.email,role:existingUser.role},process.env.JWTSECRET)
     res.status(200).json({user:existingUser,token})
   }else{
