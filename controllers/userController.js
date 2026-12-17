@@ -69,4 +69,10 @@ exports.googleLoginController=async(req,res)=>{
   }
 }
 //useredit
+exports.userEditController=async(req,res)=>{
+  console.log("Inside Editcontroller");
+  console.log(req.body);
+  res.status(200).json("Received user edit request")
+  
+}
 //admin edit
