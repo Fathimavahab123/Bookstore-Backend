@@ -1,6 +1,7 @@
 const express=require('express')
 const userController=require('../controllers/userController')
 const authMiddleware = require('../middlewares/authMiddleware')
+const multerMiddleware = require('../middlewares/multerMiddleware')
 const router= new express.Router()
 
 
@@ -14,7 +15,7 @@ router.post('/login',userController.loginController)
 router.post('/google-login',userController.googleLoginController)
 
 //user edit
-router.put('/user/:id',authMiddleware, userController.userEditController)
+router.put('/user/:id',authMiddleware,multerMiddleware.single('picture'),userController.userEditController)
 
 
 

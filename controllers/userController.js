@@ -71,8 +71,18 @@ exports.googleLoginController=async(req,res)=>{
 //useredit
 exports.userEditController=async(req,res)=>{
   console.log("Inside Editcontroller");
-  console.log(req.body);
-  res.status(200).json("Received user edit request")
-  
+  // console.log(req.body);
+  // console.log(req.file);
+  // console.log(req.payload);
+  // console.log(req.params);
+const {id}=req.params
+const email=req.payload
+const {username,password,bio,picture,role}=req.body
+const encryptedPassword=await bcrypt.hash(password,10)
+const updatedPicture=req.file?req.file.filename:picture
+const updateUser=await users.findByIdAndUpdate({_id:id},{
+   username,email,password:encryptedPassword,picture:updatedPicture,bio,role
+},{new:true})
+res.status(200).json(updateUser)
 }
 //admin edit
