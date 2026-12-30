@@ -17,7 +17,8 @@ const filefilter=(req,file,callback)=>{
 }
 
 const multerMiddleware=multer({
-    storage,filefilter
+    storage,
+    fileFilter: filefilter
 })
 
 module.exports=multerMiddleware

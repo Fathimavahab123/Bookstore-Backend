@@ -2,8 +2,9 @@ const jwt=require('jsonwebtoken')
 
 const authMiddleware=(req,res,next)=>{
     console.log("Inside Authentication Middleware");
-    const token=req.headers['authorization'].split(" ")[1]
-    console.log(token);
+    const authHeader = req.headers['authorization'];
+  const token = authHeader.split(" ")[1];
+   console.log(token);
     if(token){
       try{
          const jwtResponse=jwt.verify(token,process.env.JWTSECRET)
@@ -11,8 +12,10 @@ const authMiddleware=(req,res,next)=>{
        req.payload=jwtResponse.userMail
        next()
       }catch(error){
-        res.status(401).json("Invalid Token...Please login")
-      }
+    console.log("JWT Error:", error.message);
+    res.status(401).json("Invalid Token...Please login")
+}
+      
     }else{
         res.status(401).json("Authorization failed...Token Missing")
     }
