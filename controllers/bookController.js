@@ -35,8 +35,16 @@ exports.getHomePageBookController=async(req,res)=>{
 
 //get all books excluding logined used uploaded book
 exports.getBooksPageController=async(req,res)=>{
-    console.log("getBookPageController");
+    console.log("Inside getBookPageController");
     const loginUserMail=req.payload
     const allBooks=await books.find({sellerMail:{$ne:loginUserMail}})
     res.status(200).json(allBooks)
+}
+
+//get user upload books : display books uploaded by logined user
+exports.getUserUploadBookController=async(req,res)=>{
+    console.log("Inside getUserUploadBookController");
+    const loginUserMail=req.payload
+    const userUploadBooks=await books.find({sellerMail:loginUserMail})
+    res.status(200).json(userUploadBooks)
 }
